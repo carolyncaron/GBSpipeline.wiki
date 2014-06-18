@@ -9,8 +9,8 @@
 
        trim/ align/ variants/
 
-   ## FUNCTIONS
-       ### function1 sample_name barcode_file read1_file read2_file
+## FUNCTIONS
+### function1 sample_name barcode_file read1_file read2_file
              Demultiplex reads based on a barcode file (provided by Illumina
              to distinguish samples used in sequencing).
 
@@ -21,7 +21,7 @@
              read1_file and read2_file should be provided in FASTQ format
              version Illumina 1.8+
 
-       ### function2 trimmomatic_path trim_file [options]
+### function2 trimmomatic_path trim_file [options]
              Trim low quality bases and remove Illumina adaptors from raw
              FASTQ reads using a command-line tool called Trimmomatic (Bolger,
              A. M., Lohse, M., & Usadel, B. (2014).  Trimmomatic: A flexible
@@ -57,7 +57,7 @@
                  -minlen [36]
                  -version [0.32]
 
-      ###  function3 bowtie2_dir reference_genome [-- options]
+###  function3 bowtie2_dir reference_genome [-- options]
              Aligns FASTQ reads to a reference genome using a command-line
              tool called bowtie2 (Langmead B, Salzberg S. Fast gapped-read
              alignment with Bowtie 2. Nature Methods. 2012, 9:357-359.)
@@ -131,7 +131,7 @@
                          the reference genome. Use this option BEFORE listing
                          bowtie2 custom options (ie. prior to the '--')
 
-       ### function4 samtools_dir
+### function4 samtools_dir
              Bowtie2 outputs alignments in SAM file format, which is a generic
              format for storing sequence alignments against a reference
              genome. This SAM file can be sorted, indexed, compressed, and
