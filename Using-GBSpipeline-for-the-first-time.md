@@ -37,7 +37,7 @@ Alternatively, if you don't have git installed, you can download the zip file on
 The following files are required:
 * A barcode file - This should be provided by Illumina as a list of short nucleotide sequences. Each sample was given a "barcode" to distinguish its sequences from other samples, thus each sequence begins with a barcode.
 * Two FASTQ files containing paired-end read data - also provided by Illumina, their version needs to be 1.8 or higher. Each read in the first file is paired with a read in the second file. Only the first set of reads contain the barcodes, so it is important to list this file before the second file when telling the pipeline where to find the reads. 
-* A trim file - A FASTA file of adaptors that trimmomatic will use to trim from the reads. This is likely also provided by Illumina. Your download of trimmomatic will also include various files that you can use as your trim file (see the manual page for Trimmomatic - same webpage as the download).
+* A trim file - A FASTA file of adaptors that trimmomatic will use to trim from the reads. This is likely also provided by Illumina. Your download of trimmomatic will also include various files that you can use as your trim file (see the [manual page](http://www.usadellab.org/cms/?page=trimmomatic) for Trimmomatic).
 * A reference genome in FASTA format
 * Reference genome index files (optional). These should have the same name as the reference genome but with suffixes such as 1.bt2, 2.bt2 and so on. The pipeline will look for these in the same directory as the reference genome, but if they are not present, the pipeline will create them. 
 
