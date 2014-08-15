@@ -1,5 +1,5 @@
 # Prerequisites
-Before using the GBSpipeline, you will need to install the following programs. I recommend creating a directory specifically for running the pipeline and placing the programs in there. If you prefer, like me, to have a separate directory for programs (mine is called "Tools"), you can download the source/binary files there and compile as necessary, then provide the pathname to the programs directly to the Pipeline.
+Before using the GBSpipeline, you will need to install the following programs. I recommend creating a directory specifically for running the pipeline and placing the programs in there as this makes it very easy to provide the pipeline with the location of your programs. If you prefer, like me, to have a separate directory for programs (mine is called "Tools"), you can download the source/binary files there and compile as necessary, and provide the pathnames to each program. 
 
 ### 1. trimmomatic
 
@@ -24,7 +24,7 @@ SAMtools needs to be compiled; so enter the SAMtools directory in the location y
 `cd samtools-0.1.19`  
 `make`
 
-You should see some output that it compiled successfully (hopefully!). For a great tutorial on how to use SAMtools (though it won't be necessary to use this pipeline, but is a great package for 
+You should see some output telling you that it compiled successfully (hopefully!). For a great tutorial on how to use SAMtools (though it won't be necessary to use this pipeline, but it is a great package for handling copious amounts of sequence data), I highly recommend this tutorial: [http://biobits.org/samtools_primer.html](http://biobits.org/samtools_primer.html)
 
 # Download
 
@@ -44,7 +44,7 @@ Congratulations, you are now ready to begin analyzing your GBS data!
 
 # Approach
 
-This pipeline is broken up into steps: this allows the user to pause and look over the output before proceeding to the next step. As each step is very time consuming, this also lowers the risk of losing most or all of the progress made up until that point. Each step-specific function prints to the console as to its progress, and creates output files as well as a summary file within the current directory. To call each step and provide it with the necessary parameters and files, you will need to execute the main script in the form:  
+This pipeline is broken up into 4 steps: this allows the user to pause and look over the output before proceeding to the next step. As each step is very time consuming, this also lowers the risk of losing most or all of the progress made up until that point. Each step-specific function prints to the console as to its progress, and creates output files as well as a summary file within the current directory. To call each step and provide it with the necessary parameters and files, you will need to execute the main script in the form:  
 `./GBS_pipeline.pl step [arguments] [options]`  
 The following lists examples to demonstrate how to run each step in sequential order. For full documentation on options and output files, type the following on the command line:
 `perldoc GBS_pipeline.pl`  
