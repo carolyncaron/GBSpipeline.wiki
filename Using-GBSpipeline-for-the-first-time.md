@@ -24,7 +24,7 @@ SAMtools needs to be compiled; so enter the SAMtools directory in the location y
 `cd samtools-0.1.19`  
 `make`
 
-You should see some output that it compiled successfully (hopefully!).
+You should see some output that it compiled successfully (hopefully!). For a great tutorial on how to use SAMtools (though it won't be necessary to use this pipeline, but is a great package for 
 
 # Download
 
@@ -49,9 +49,8 @@ This pipeline is broken up into steps: this allows the user to pause and look ov
 The following lists examples to demonstrate how to run each step in sequential order. For full documentation on options and output files, type the following on the command line:
 `perldoc GBS_pipeline.pl`  
 
-1. The first step is to demultiplex the reads into separate files for each sample. For example, suppose we are doing a run with Medicago samples:
-`./GBS_pipeline.pl demultiplex Medicago barcodes.list Mt4.0_read1.fastq Mt4.0_read2.fastq`
-
+1. The first step is to demultiplex the reads into separate files for each sample. For example, suppose we are doing a run with Medicago samples:  
+`./GBS_pipeline.pl demultiplex Medicago barcodes.list Mt4.0_read1.fastq Mt4.0_read2.fastq`  
 You should see printed to the console something like:  
 `Calling demultiplex …`  
 `Demultiplexed barcode CTCCTGCA [1/3]`  
