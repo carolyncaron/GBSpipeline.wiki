@@ -1,4 +1,5 @@
 # Prerequisites
+
 Before using the GBSpipeline, you will need to install the following programs. I recommend creating a directory specifically for running the pipeline and placing the programs in there as this makes it very easy to provide the pipeline with the location of your programs. If you prefer, like me, to have a separate directory for programs (mine is called "Tools"), you can download the source/binary files there and compile as necessary, and provide the pathnames to each program. 
 
 ### 1. trimmomatic
@@ -19,7 +20,7 @@ Download link: [http://sourceforge.net/projects/samtools/files/samtools/0.1.19/]
 
 Note: SAMtools has just graduated to a full 1.0 version; however, you will still need to use version 0.1.19 for this pipeline to work. This version comes packaged with bcftools which is also necessary for the pipeline. 
 
-SAMtools needs to be compiled; so enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
+SAMtools needs to be compiled; so open up a terminal window and enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
 
 `cd samtools-0.1.19`  
 `make`
@@ -32,7 +33,7 @@ Now you are ready to download the GBS Pipeline. To ensure you have the latest ve
 
 `git clone https://github.com/carolyncaron/GBSpipeline.git`
 
-Alternatively, if you don't have git installed, you can download the zip file on this site and place it into the directory of your choice as with the previous dependencies. Once you have the GBS pipeline in its own directory, it is time to copy the required files to the same directory. If you choose not to copy all of these files (for memory-saving reasons) you can also provide a relative pathname for each.  
+Alternatively, if you don't have git installed, you can download the zip file on this site and place it into the directory of your choice as with the previous dependencies. Once you have the GBS pipeline in its own directory, it is time to copy the required files to the same directory. Again, if you choose not to copy all of these files (for memory-saving reasons), just remember to use the pathname for each as parameters when using the pipeline.
 The following files are required:
 * A barcode file - This should be provided by Illumina as a list of short nucleotide sequences. Each sample was given a "barcode" to distinguish its sequences from other samples, thus each sequence begins with a barcode.
 * Two FASTQ files containing paired-end read data - also provided by Illumina, their version needs to be 1.8 or higher. Each read in the first file is paired with a read in the second file. Only the first set of reads contain the barcodes, so it is important to list this file before the second file when telling the pipeline where to find the reads. 
@@ -51,7 +52,7 @@ The following lists examples to demonstrate how to run each step in sequential o
 
 1. The first step is to demultiplex the reads into separate files for each sample. For example, suppose we are doing a run with Medicago samples:  
 `./GBS_pipeline.pl demultiplex Medicago barcodes.list Mt4.0_read1.fastq Mt4.0_read2.fastq`  
-You should see printed to the console something like:  
+You should see printed to the console something like (give it some time to complete!):  
 `Calling demultiplex …`  
 `Demultiplexed barcode CTCCTGCA [1/3]`  
 `Demultiplexed barcode TGCATGCA [2/3]`  
