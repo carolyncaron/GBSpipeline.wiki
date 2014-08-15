@@ -15,9 +15,9 @@ Ensure you choose the right binary for your operating system (either Linux or Ma
 
 ### 3. SAMtools
 
-SAMtools has just graduated to a full 1.0 version; however, you will need to use version 0.1.19. You can download this version from: [http://sourceforge.net/projects/samtools/files/samtools/0.1.19/](http://sourceforge.net/projects/samtools/files/samtools/0.1.19/). 
+SAMtools has just graduated to a full 1.0 version; however, you will need to use version 0.1.19 for this pipeline. You can download this version from: [http://sourceforge.net/projects/samtools/files/samtools/0.1.19/](http://sourceforge.net/projects/samtools/files/samtools/0.1.19/). 
 
-This version comes packaged with bcftools which is also necessary for the pipeline. SAMtools needs to be compiled; so enter the samtools directory in the location you've place it and type 'make' from the command line:
+This version comes packaged with bcftools which is also necessary for the pipeline. SAMtools needs to be compiled; so enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
 
 `cd samtools-0.1.19`  
 `make`
