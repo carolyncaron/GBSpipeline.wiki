@@ -95,4 +95,4 @@ With output such as:
 `Completed variant calls for index ACTATGCA`  
 `Completed SNP_calling.`
 
-That's it! Take a look at your directory using the command `ls`. You should see your output files from each step (indexed reads, trimmed reads, alignments, and vcf files), some of which are organized into directories called `trim/ align/ variants/`.  Additionally, you should see all of your summary files, which can be opened in a plain text editor or in Excel.
+That's it! Take a look at your directory using the command `ls`. You should see your output files from each step (indexed reads, trimmed reads, alignments, and vcf files), some of which are organized into directories called `trim/ align/ variants/`.  Additionally, you should see all of your summary files, which can be opened in a plain text editor or in Excel. More information on the summary files can be found at the end of the [POD page](https://github.com/carolyncaron/GBSpipeline/wiki/POD-(Plain-Old-Documentation-for-perl)).
