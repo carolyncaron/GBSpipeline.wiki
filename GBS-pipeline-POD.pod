@@ -146,7 +146,7 @@ and bcftools.
 
 =back
 
-=head1 SUMMARIES
+=head2 SUMMARIES
 
 =over 5
 
