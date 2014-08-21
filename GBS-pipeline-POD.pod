@@ -15,7 +15,9 @@ It is recommended that the GBS_Pipeline files be placed in a new directory creat
 specifically for the GBS analysis to be performed. Running all steps of the pipeline will
 create the following directories:
 
-F<trim/ align/ variants/>
+F<demultiplex/ trim/ align/ variants/>
+
+where outputs from each step are placed (with the exception of summary files. Learn more about these below.)
 
 =head2 FUNCTIONS
 
