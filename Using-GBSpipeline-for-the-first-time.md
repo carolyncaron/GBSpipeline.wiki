@@ -41,7 +41,7 @@ The following files are required:
 * A reference genome in FASTA format
 * Reference genome index files (optional). These should have the same name as the reference genome but with suffixes such as 1.bt2, 2.bt2 and so on. The pipeline will look for these in the same directory as the reference genome, but if they are not present, the pipeline will create them. 
 
-Congratulations, you are now ready to begin analyzing your GBS data!
+You are now ready to begin analyzing your GBS data!
 
 # Approach
 
