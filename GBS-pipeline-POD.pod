@@ -194,4 +194,4 @@ and bcftools.
 
 =head1 AUTHOR
 
-Carolyn Caron - <carolyn.caron@usask.ca>
+Carolyn Caron - <first name>.<last name> at usask.ca
