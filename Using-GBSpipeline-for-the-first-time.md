@@ -14,16 +14,23 @@ Download link: [http://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.2.3/]
 
 Ensure you choose the right binary for your operating system (either Linux or MacOS) and again, simply place the folder into your desired directory. If you would rather compile from source, the instructions are in the bowtie2 manual at: [http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml). This is also where you'll find the various options when running bowtie2, which can also be passed into the pipeline.
 
-### 3. SAMtools
+### 3. SAMtools and BCFtools
 
-Download link: [http://sourceforge.net/projects/samtools/files/samtools/0.1.19/](http://sourceforge.net/projects/samtools/files/samtools/0.1.19/)
+Download link: [http://www.htslib.org/download/](http://www.htslib.org/download/)
 
-Note: SAMtools has just graduated to a full 1.0 version; however, you will still need to use version 0.1.19 for this pipeline to work. This version comes packaged with bcftools which is also necessary for the pipeline. 
+Note: SAMtools and bcftools were previously packaged together but now require you download and install them separately. As well, any versions prior to the 1.0 releases no longer work with the pipeline (ie. you will need SAMtools 1.0+ and BCFtools 1.0+).
 
-SAMtools needs to be compiled; so open up a terminal window and enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
+These packages need to be compiled; so open up a terminal window, enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
 
-`cd samtools-0.1.19`  
+`cd samtools-1.x/`  
 `make`
+`make prefix=. install`
+
+and similarly for BCFtools in the directory you unpacked it:
+
+`cd bcftools-1.2/`
+`make`
+`make prefix=. install`
 
 You should see some output telling you that it compiled successfully (hopefully!). For a great tutorial on how to use SAMtools (though it won't be necessary to use this pipeline, but it is a great package for handling copious amounts of sequence data), I highly recommend this tutorial: [http://biobits.org/samtools_primer.html](http://biobits.org/samtools_primer.html)
 
