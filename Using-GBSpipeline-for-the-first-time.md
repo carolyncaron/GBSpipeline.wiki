@@ -23,14 +23,14 @@ Note: SAMtools and bcftools were previously packaged together but now require yo
 These packages need to be compiled; so open up a terminal window, enter the SAMtools directory in the location you've placed it and type 'make' from the command line:
 
 `cd samtools-1.x/`  
-`make`
-`make prefix=. install`
+`make`  
+`make prefix=. install`  
 
 and similarly for BCFtools in the directory you unpacked it:
 
-`cd bcftools-1.2/`
-`make`
-`make prefix=. install`
+`cd bcftools-1.2/`  
+`make`  
+`make prefix=. install`  
 
 You should see some output telling you that it compiled successfully (hopefully!). For a great tutorial on how to use SAMtools (though it won't be necessary to use this pipeline, but it is a great package for handling copious amounts of sequence data), I highly recommend this tutorial: [http://biobits.org/samtools_primer.html](http://biobits.org/samtools_primer.html)
 
