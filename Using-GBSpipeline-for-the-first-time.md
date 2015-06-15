@@ -63,43 +63,43 @@ The following lists examples to demonstrate how to run each step in sequential o
 `./GBS_pipeline.pl demultiplex Medicago indices.list TGCA Mt4.0_read1.fastq Mt4.0_read2.fastq Medicago_GBS`  
 When completed, you should see printed to the console something like:  
 `Calling demultiplex …`  
-`[===========================] 100 % 
-` Handling reads without a barcode...`
-` Processed reads located in:`
-`  Medicago_GBS/demultiplex/`
-` Summary (open in Excel or use command more): summary_files/Medicago_demultiplex_summary.txt`
+`[===========================] 100 %   
+` Handling reads without a barcode...`  
+` Processed reads located in:`  
+`  Medicago_GBS/demultiplex/`  
+` Summary (open in Excel or use command more): summary_files/Medicago_demultiplex_summary.txt`  
 `Completed demultiplex.`  
 
 2. Next we trim the files for quality and adaptor sequences. Continuing with our example:  
 `./GBS_pipeline.pl trim_reads Trimmomatic-0.32/trimmomatic-0.32.jar trimlist.fa`  
 And the following is printed to the console:  
 `Calling trim_reads …`  
-` [====================] 100 %`     
-` Processed reads located in:`
-`  Medicago_GBS/trim/`
-` Summary (open in Excel or use command more): summary_files/Medicago_trim_summary.txt`
+` [====================] 100 %`  
+` Processed reads located in:`  
+`  Medicago_GBS/trim/`  
+` Summary (open in Excel or use command more): summary_files/Medicago_trim_summary.txt`  
 `Completed trim_reads.`  
 
 3. This step aligns the reads to the reference genome, and is most likely to take the longest time to complete:  
 `./GBS_pipeline.pl align_reads ../../Tools/bowtie2-2.2.1 ../Mt4.0_reference.fna`  
 With the following output:  
 `Calling align_reads …`  
-` Reference genome index files present, proceeding to make alignments.`
-` Running bowtie2 with the following parameters:`
-`	--end-to-end --no-mixed --no-discordant --no-sq --no-hd -k 3 -X 11000 -R 5 -p 1`
+` Reference genome index files present, proceeding to make alignments.`  
+` Running bowtie2 with the following parameters:`  
+`	--end-to-end --no-mixed --no-discordant --no-sq --no-hd -k 3 -X 11000 -R 5 -p 1`  
 ` [====================] 100 %`     
-` Processed reads located in:`
-`  Medicago_GBS/align/`
-` Summary (open in Excel or use command more): summary_files/Medicago_trim_summary.txt`
+` Processed reads located in:`  
+`  Medicago_GBS/align/`  
+` Summary (open in Excel or use command more): summary_files/Medicago_trim_summary.txt`  
 `Completed align_reads.`  
 
 4. The final step is making variant calls using the alignment:  
 `./GBS_pipeline.pl SNP_calling ../../Tools/samtools-0.1.19/`  
 With output such as:  
 `Calling SNP_calling …`  
-` [====================] 100 %`
-` Processed reads located in:`
-`  Medicago_GBS/variants/`
-`Completed SNP_calling.`
+` [====================] 100 %`  
+` Processed reads located in:`  
+`  Medicago_GBS/variants/`  
+`Completed SNP_calling.`  
 
 That's it! Take a look at your directory using the command `ls`. You should see your output files from each step (indexed reads, trimmed reads, alignments, and vcf files) neatly organized into directories called `demultiplex/ trim/ align/ variants/`, respectively.  Additionally, you should see all of your summary files, which can be opened in a plain text editor or in Excel. More information on the summary files can be found at the end of the [POD page](https://github.com/carolyncaron/GBSpipeline/wiki/GBS-pipeline-POD).
