@@ -199,10 +199,8 @@ bcftools_dir is the location of the user's copy of bcftools (v1.0+)
 
  Sample: The sample name OR the index used to distinguish this sample
  Input Reads: Number of reads when the alignment began
- Reads Paired: Number of reads that were aligned along with their
-    paired read
- % Reads Paired: The % of reads that aligned along with their paired
-    read
+ Unique Reads: Number of reads that mapped uniquely to the genome
+ % Unique: The % of uniquely mapping reads
  Overall Alignment Rate: The % of input reads that successfully aligned
 
 =back
