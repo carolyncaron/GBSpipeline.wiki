@@ -83,7 +83,7 @@ And the following is printed to the console:
 ` Summary (open in Excel or use command more): summary_files/Medicago_trim_summary.txt`  
 `Completed trim_reads.`  
 
-3. This step aligns the reads to the reference genome, and is most likely to take the longest time to complete:  
+3. This step aligns the reads to the reference genome:  
 `./GBS_pipeline.pl align_reads ../../Tools/bowtie2-2.2.1 ../Mt4.0_reference.fna`  
 With the following output:  
 `Calling align_reads …`  
