@@ -42,17 +42,20 @@ Now you are ready to download the GBS Pipeline. To ensure you have the latest ve
 
 Alternatively, if you don't have git installed, you can download the zip file on this site and place it into the directory of your choice as with the previous dependencies. Once you have the GBS pipeline in its own directory, it is time to copy the following files into the same directory. Again, if you choose not to copy all of these files (for memory-saving reasons), just remember to use the pathname for each as parameters when using the pipeline.
 The following files are required:
-* An index file - A simple text file in one of two formats. Either 1) A single column list of the indices used for this GBS run, or 2) 2 tab-delimited columns where the first consists of the sample name and the second consists of its associated index. (Either format provides enough information for the pipeline to demultiplex the reads,
+* An index file - A simple text file in one of two formats: 1) A single column list of the indices used for this GBS run, or 
+2) 2 tab-delimited columns where the first consists of the sample name and the second consists of its associated index. Either format provides enough information for the pipeline to demultiplex the reads,
 however it is recommended to use the second format as the output files will be named using
-the sample names rather than the indices, which is far more useful to the user.)
+the sample names rather than the indices, which is far more readable for the user.
 * Two FASTQ files containing paired-end read data - these need to be Illumina version 1.8 or higher. Each read in the first file is paired with a read in the second file. Only the first set of reads contain the indices, so it is important to list this file before the file containing the second set of reads when giving the pipeline parameters. 
 * A trim file - A FASTA file of adaptors that trimmomatic will use to trim from the reads. This is likely provided by your sequencing provider. Your download of trimmomatic will also include various files that you can use as your trim file (see the [manual page](http://www.usadellab.org/cms/?page=trimmomatic) for Trimmomatic).
 * A reference genome in FASTA format
-* Reference genome index files (optional). These should have the same name as the reference genome but with suffixes such as 1.bt2, 2.bt2 and so on. The pipeline will look for these in the same directory as the reference genome, but if they are not present, then they will be generated. 
+* Reference genome index files (optional). These should have the same name as the reference genome but with suffixes such as 1.bt2, 2.bt2 and so on. The pipeline will look for these in the same directory as the reference genome, but if they are not present, then they will be generated using bowtie2-build.
 
 You are now ready to begin analyzing your GBS data!
 
 # Approach
+
+**UPDATE as of March 8, 2016: The pipeline is now designed to read from a user-defined configuration file for necessary arguments in each step (see the supplied template in the latest version: GBS.conf). This was done in order to simplify using the command line as well as encourage reproducibility. However, it is important that the pipeline remains backwards-compatible and thus the following tutorial is still relevant. It is recommended that you switch to using the configuration file as it provides you with more direction and allows slightly more control over the analysis.**
 
 This pipeline is broken up into 4 steps: this allows the user to pause and look over the output before proceeding to the next step. As each step is very time consuming, this also lowers the risk of losing most or all of the progress made up until that point. Each step-specific function prints to the console as to its progress, and creates output files as well as a summary file within the current directory. To call each step and provide it with the necessary parameters and files, you will need to execute the main script in the form:  
 `./GBS_pipeline.pl step [arguments] [options]`  
